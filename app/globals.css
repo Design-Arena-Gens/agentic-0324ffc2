@@ -1,0 +1,234 @@
+:root {
+  color-scheme: light dark;
+  --bg-gradient: radial-gradient(circle at 20% 20%, #ffe7e0 0%, #f8d1ff 35%, #f5f5ff 70%, #ffffff 100%);
+  --bg-gradient-dark: radial-gradient(circle at 80% 10%, #1b1b3a 0%, #342f5b 40%, #1a2637 75%, #0f172a 100%);
+  --text-dark: #111827;
+  --text-light: #f3f4f6;
+  --accent: #f76c6c;
+  --accent-dark: #f43f5e;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100%;
+  background: var(--bg-gradient);
+  color: var(--text-dark);
+  transition: background 0.3s ease;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+a {
+  color: inherit;
+}
+
+main {
+  width: min(1040px, 92vw);
+  margin: 48px auto;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 32px;
+  padding: 56px clamp(24px, 6vw, 64px);
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.15);
+  backdrop-filter: blur(14px);
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-badge {
+  align-self: flex-start;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(247, 108, 108, 0.12);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 72px);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.lead {
+  font-size: clamp(20px, 3vw, 26px);
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--accent), var(--accent-dark));
+  color: white;
+  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.25);
+}
+
+.btn-secondary {
+  background: rgba(15, 23, 42, 0.05);
+  color: var(--text-dark);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.section {
+  margin-top: clamp(48px, 8vw, 96px);
+  display: grid;
+  gap: 32px;
+}
+
+.section-title {
+  font-size: 28px;
+  margin: 0;
+}
+
+.phrase-card {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.phrase-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+.phrase-title {
+  font-size: 20px;
+  margin: 0;
+}
+
+.badge {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  align-self: flex-start;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+blockquote {
+  margin: 0;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.04);
+  font-size: 20px;
+  line-height: 1.8;
+  position: relative;
+}
+
+blockquote::before {
+  content: "“";
+  font-size: 64px;
+  position: absolute;
+  top: -18px;
+  right: 24px;
+  color: rgba(244, 63, 94, 0.25);
+}
+
+footer {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer strong {
+  color: var(--text-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--bg-gradient-dark);
+    color: var(--text-light);
+  }
+
+  main {
+    background: rgba(15, 23, 42, 0.75);
+    box-shadow: 0 30px 80px rgba(8, 47, 73, 0.65);
+  }
+
+  .lead {
+    color: rgba(226, 232, 240, 0.75);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .phrase-card {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  blockquote {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  footer strong {
+    color: #f8fafc;
+  }
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("https://fonts.gstatic.com/s/vazirmatn/v32/XRXV3I6Li01BKofINeaASMI.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
